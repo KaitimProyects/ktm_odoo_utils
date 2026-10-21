@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <record id="ktm_stock_inventory_importer_wizard_view_form" model="ir.ui.view">
+    <record id="ktm_stock_inventory_loader_wizard_view_form" model="ir.ui.view">
         <field name="name">ktm.stock.inventory.importer.wizard.form</field>
         <field name="model">ktm.stock.inventory.importer.wizard</field>
         <field name="arch" type="xml">
@@ -50,7 +50,7 @@
         </field>
     </record>
 
-    <record id="ktm_stock_inventory_importer_error_view_list" model="ir.ui.view">
+    <record id="ktm_stock_inventory_loader_error_view_list" model="ir.ui.view">
         <field name="name">ktm.stock.inventory.importer.error.list</field>
         <field name="model">ktm.stock.inventory.importer.error</field>
         <field name="arch" type="xml">
@@ -66,7 +66,7 @@
         </field>
     </record>
 
-    <record id="ktm_stock_inventory_importer_error_view_search" model="ir.ui.view">
+    <record id="ktm_stock_inventory_loader_error_view_search" model="ir.ui.view">
         <field name="name">ktm.stock.inventory.importer.error.search</field>
         <field name="model">ktm.stock.inventory.importer.error</field>
         <field name="arch" type="xml">
@@ -88,16 +88,16 @@
 
     <!-- Opened in a new browser tab from the wizard: the URL carries the
          wizard id as active_id (/odoo/<active_id>/action-<xmlid>). -->
-    <record id="ktm_stock_inventory_importer_error_action" model="ir.actions.act_window">
+    <record id="ktm_stock_inventory_loader_error_action" model="ir.actions.act_window">
         <field name="name">Inventory File Errors</field>
         <field name="res_model">ktm.stock.inventory.importer.error</field>
         <field name="view_mode">list</field>
-        <field name="search_view_id" ref="ktm_stock_inventory_importer_error_view_search"/>
+        <field name="search_view_id" ref="ktm_stock_inventory_loader_error_view_search"/>
         <field name="domain">[('wizard_id', '=', active_id)]</field>
         <field name="context">{'search_default_group_by_message': 1}</field>
     </record>
 
-    <record id="ktm_stock_inventory_importer_wizard_action" model="ir.actions.act_window">
+    <record id="ktm_stock_inventory_loader_wizard_action" model="ir.actions.act_window">
         <field name="name">Validate Inventory File</field>
         <field name="res_model">ktm.stock.inventory.importer.wizard</field>
         <field name="view_mode">form</field>
@@ -107,10 +107,10 @@
 
     <!-- Manager only, like Physical Inventory next to it; the model access
          rules restrict it to the same group. -->
-    <menuitem id="ktm_stock_inventory_importer_menu"
+    <menuitem id="ktm_stock_inventory_loader_menu"
               name="Validate Inventory File"
               parent="stock.menu_stock_adjustments"
-              action="ktm_stock_inventory_importer_wizard_action"
+              action="ktm_stock_inventory_loader_wizard_action"
               groups="stock.group_stock_manager"
               sequence="20"/>
 </odoo>

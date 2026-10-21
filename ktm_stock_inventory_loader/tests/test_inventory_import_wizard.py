@@ -223,8 +223,8 @@ class TestInventoryImportWizard(TransactionCase):
     def test_wizard_opens_extra_large(self):
         # The error list has many columns; it is unreadable in a narrow dialog.
         menu_action = self.env.ref(
-            'ktm_stock_inventory_importer.'
-            'ktm_stock_inventory_importer_wizard_action')
+            'ktm_stock_inventory_loader.'
+            'ktm_stock_inventory_loader_wizard_action')
         self.assertIn("'dialog_size': 'extra-large'", menu_action.context)
         _wizard, action = self._validate([
             ['RF Widget', 'RF-001', 'RF Shelf A', None, 1],
@@ -329,8 +329,8 @@ class TestInventoryImportWizard(TransactionCase):
 
     def _error_action(self):
         return self.env.ref(
-            'ktm_stock_inventory_importer.'
-            'ktm_stock_inventory_importer_error_action')
+            'ktm_stock_inventory_loader.'
+            'ktm_stock_inventory_loader_error_action')
 
     def test_open_grouped_errors_returns_url_to_new_tab(self):
         wizard, _action = self._validate([
@@ -342,8 +342,8 @@ class TestInventoryImportWizard(TransactionCase):
         self.assertEqual(result['target'], 'new')
         self.assertEqual(
             result['url'],
-            '/odoo/%s/action-ktm_stock_inventory_importer.'
-            'ktm_stock_inventory_importer_error_action' % wizard.id)
+            '/odoo/%s/action-ktm_stock_inventory_loader.'
+            'ktm_stock_inventory_loader_error_action' % wizard.id)
         self.assertEqual(action.res_model, wizard.error_ids._name)
 
     def test_error_action_domain_is_scoped_to_the_wizard(self):

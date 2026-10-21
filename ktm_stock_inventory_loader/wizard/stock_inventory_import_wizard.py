@@ -94,8 +94,8 @@ class StockInventoryImportWizard(models.TransientModel):
             'type': 'ir.actions.act_url',
             'url': '/odoo/%s/action-%s' % (
                 self.id,
-                'ktm_stock_inventory_importer.'
-                'ktm_stock_inventory_importer_error_action',
+                'ktm_stock_inventory_loader.'
+                'ktm_stock_inventory_loader_error_action',
             ),
             'target': 'new',
         }
