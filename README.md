@@ -8,7 +8,7 @@ Each branch targets one Odoo version; this one is Odoo 18.
 
 | Module | Summary |
 |---|---|
-| [ktm_stock_inventory_importer](ktm_stock_inventory_importer/) | Validate a physical inventory Excel file before loading it |
+| [ktm_stock_inventory_loader](ktm_stock_inventory_loader/) | Validate a physical inventory Excel file before loading it |
 
 ## Installation
 
