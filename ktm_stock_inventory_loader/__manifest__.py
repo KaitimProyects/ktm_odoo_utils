@@ -1,7 +1,7 @@
 {
     'name': 'Stock Inventory Validator',
     'summary': 'Validate a physical inventory Excel file before loading it',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'category': 'Supply Chain/Inventory',
     'author': 'Kaitim',
     'maintainers': ['jesusmaherrera'],
