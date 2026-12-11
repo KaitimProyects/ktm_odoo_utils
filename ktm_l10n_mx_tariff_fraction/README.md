@@ -1,7 +1,8 @@
 # NICO Tariff Fractions (`ktm_l10n_mx_tariff_fraction`)
 
 Adds the tariff fractions (NICO) created by the SE amendment published in the DOF on
-2026-11-24, and archives the ones it suppressed, on top of `l10n_mx_edi_extended`.
+2026-11-24, on top of `l10n_mx_edi_extended`, and keeps the fractions it suppressed active
+until SAT updates its catalog (see [SAT catalog lag](#sat-catalog-lag)).
 
 ## Source
 
@@ -30,20 +31,31 @@ without this module nobody can pick the new codes.
 | Created | 8609000199 | 06 |
 | Created | 9503000501 | 06 |
 | Created | 9503000599 | 06 |
-| Archived | 3917220301 | |
-| Archived | 3917400100 | |
-| Archived | 8609000100 | |
-| Archived | 9503000500 | |
+| Kept active | 3917220301 | |
+| Kept active | 3917400100 | |
+| Kept active | 8609000100 | |
+| Kept active | 9503000500 | |
 
 The `uom_code` of each new row is the one the same fraction already has in Odoo's catalog.
+
+## SAT catalog lag
+
+The SAT Comercio Exterior catalog (`catComExt.xsd`, last modified 2024-05-14) still only
+accepts the 4 previous codes and rejects the new ones (PAC error `CCE161`). Customs asks for
+the new NICO while SAT accepts the old, so since 18.0.1.1.0 the 4 suppressed fractions are
+reactivated and the 11 new ones stay active too. Nothing is deleted.
+
+Once SAT updates `catComExt`, a later version of this module will archive the 4 previous
+fractions again: replace `data/reactivate_previous_fractions.xml` with a `<function>` that
+writes `{'active': False}` on the same 4 references.
 
 ## How it works
 
 - `data/l10n_mx_edi.tariff.fraction.csv` creates the 11 records. The external IDs are
   namespaced to this module, so they never collide with the enterprise ones.
-- `data/archive_suppressed_fractions.xml` writes `active = False` on the 4 suppressed codes.
-  They are archived, never deleted: invoices and products may still reference them.
-- Updating `l10n_mx_edi_extended` does not reactivate them. The enterprise CSV has no
+- `data/reactivate_previous_fractions.xml` writes `active = True` on the 4 suppressed codes
+  (they were archived by 18.0.1.0.0). Nothing is deleted: invoices and products may reference them.
+- Updating `l10n_mx_edi_extended` does not change their state. The enterprise CSV has no
   `active` column, so its load never writes that field.
 
 ## Dependencies
@@ -56,12 +68,14 @@ None.
 
 ## Gotchas
 
-- The SAT Comercio Exterior catalog (`catComExt`) was last updated in 2024-05 and may not
-  list the new codes yet, so a PAC can reject a CFDI that uses one until SAT updates it.
+- Until SAT updates `catComExt`, a PAC rejects a CFDI that uses a new code (`CCE161`); use the
+  previous code for those invoices.
 - When Odoo ships these codes in its own CSV, remove this module: otherwise the catalog
   ends up with duplicated fractions.
-- The archive runs on every upgrade of this module (the `<function>` is not `noupdate`), so a
-  code unarchived by hand is archived again the next time this module is updated.
+- The reactivation runs on every upgrade of this module (the `<function>` is not `noupdate`), so a
+  code archived by hand is reactivated the next time this module is updated.
+- Databases that installed 18.0.1.0.0 have the 4 codes archived; upgrading to 18.0.1.1.0
+  reactivates them.
 
 ## Tests
 
