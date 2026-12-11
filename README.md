@@ -8,6 +8,7 @@ Each branch targets one Odoo version; this one is Odoo 18.
 
 | Module | Summary |
 |---|---|
+| [ktm_l10n_mx_tariff_fraction](ktm_l10n_mx_tariff_fraction/) | Mexican tariff fractions (NICO) of the 2026-11-24 amendment, missing from Odoo |
 | [ktm_stock_inventory_loader](ktm_stock_inventory_loader/) | Validate a physical inventory Excel file before loading it |
 
 ## Installation
