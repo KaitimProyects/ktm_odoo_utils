@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- NICO amendment (DOF 2026-11-24) suppresses these fractions: archive, never delete. -->
+    <function model="l10n_mx_edi.tariff.fraction" name="write">
+        <value eval="[
+            ref('l10n_mx_edi_extended.tariff_fraction_3917220301'),
+            ref('l10n_mx_edi_extended.tariff_fraction_3917400100'),
+            ref('l10n_mx_edi_extended.tariff_fraction_8609000100'),
+            ref('l10n_mx_edi_extended.tariff_fraction_9503000500'),
+        ]"/>
+        <value eval="{'active': False}"/>
+    </function>
+</odoo>
