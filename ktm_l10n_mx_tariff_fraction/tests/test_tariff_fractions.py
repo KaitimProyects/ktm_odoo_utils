@@ -13,7 +13,7 @@ NEW_FRACTIONS = {
     "9503000501": ("06", "De longitud inferior o igual a 10 cm, encapsulados, para su inserción en productos de chocolatería y/o confitería."),
     "9503000599": ("06", "Los demás."),
 }
-SUPPRESSED = ("3917220301", "3917400100", "8609000100", "9503000500")
+PREVIOUS = ("3917220301", "3917400100", "8609000100", "9503000500")
 
 
 @tagged("post_install", "-at_install")
@@ -38,9 +38,11 @@ class TestTariffFractions(TransactionCase):
             with self.subTest(code=code):
                 self.assertEqual(self.Fraction.search_count([("code", "=", code)]), 1)
 
-    def test_suppressed_fractions_are_archived_not_deleted(self):
-        for code in SUPPRESSED:
+    def test_previous_fractions_exist_and_are_active(self):
+        # The SAT catComExt catalog still only accepts these codes (PAC error CCE161
+        # on the new ones), so they must stay selectable.
+        for code in PREVIOUS:
             with self.subTest(code=code):
                 records = self.Fraction.search([("code", "=", code)])
                 self.assertEqual(len(records), 1, f"{code} must still exist")
-                self.assertFalse(records.active)
+                self.assertTrue(records.active, f"{code} must be active")
